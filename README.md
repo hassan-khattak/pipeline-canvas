@@ -48,7 +48,7 @@ Create and activate an isolated Python environment:
 cd backend
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install fastapi uvicorn python-multipart
+python -m pip install -r requirements.txt
 ```
 
 Start the API:

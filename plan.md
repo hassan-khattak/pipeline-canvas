@@ -4,7 +4,7 @@
 
 Build a polished node-based pipeline editor using the supplied React, React Flow, and Zustand frontend and FastAPI backend. The implementation will replace duplicated node markup with a scalable abstraction, demonstrate that abstraction with five new node types, apply a unified and accessible visual system, add dynamic Text-node sizing and variable handles, and connect pipeline submission to backend graph analysis.
 
-Quality is part of the deliverable rather than a follow-up activity. Each slice is complete only when its behavior has strong unit coverage, integration-sensitive behavior has been verified, relevant automated checks pass, and the completed workflow has been manually exercised. Work must also remain easy to review and package as a clean local Git repository.
+Quality is part of the deliverable rather than a follow-up activity. Each slice is complete only when its behavior has strong unit coverage, integration-sensitive behavior has been verified, relevant automated checks pass, and the completed workflow has been manually exercised.
 
 ## Existing System and Constraints
 
@@ -17,7 +17,6 @@ Quality is part of the deliverable rather than a follow-up activity. Each slice 
 - `frontend/src/submit.js` renders an inert button and does not read pipeline state.
 - `backend/main.py` currently defines a `GET /pipelines/parse` endpoint that expects form data and returns a placeholder response. It has no request schema, graph analysis, or browser CORS configuration.
 - The repository has no existing project-specific automated tests or documented backend dependency/test setup.
-- Git is initialized at the workspace root on branch `main`, allowing the root documentation, frontend, and backend to be tracked together. The former unhealthy nested `frontend/.git` metadata was removed from the working tree and retained temporarily outside the project as a recovery backup.
 
 ## Requirements Summary
 
@@ -39,7 +38,6 @@ Submit the current nodes and edges to FastAPI, return node count, edge count, an
 
 ## Assumptions
 
-- The recommended choices proposed during clarification are accepted because the user is flexible and prioritizes a production-quality, thoroughly tested result.
 - The frontend runs at `http://localhost:3000` and FastAPI at `http://localhost:8000` during local development.
 - The API base URL will be read from a Create React App environment variable with `http://localhost:8000` as the development fallback.
 - Pipeline submission uses `POST /pipelines/parse` with JSON shaped as `{ "nodes": [...], "edges": [...] }`.
@@ -71,7 +69,7 @@ A central registry will associate React Flow type names with definitions/compone
 
 **Trade-offs:** a purely configuration-only system becomes awkward for dynamic content, while one component file per node preserves unnecessary boilerplate. OOP inheritance does not fit idiomatic functional React state and composition. The hybrid configuration/composition model keeps the common path concise without limiting custom behavior.
 
-**Influence of user input:** flexibility permits the recommended React-native design, while the request for strong tests favors pure definitions, small helpers, and component boundaries that can be tested independently.
+**Quality impact:** pure definitions, small helpers, and focused component boundaries keep extension points easy to understand and test independently.
 
 ### Styling
 
@@ -81,7 +79,7 @@ The design will establish tokens for color, typography, spacing, radius, elevati
 
 **Trade-offs:** plain CSS avoids dependency and configuration overhead in a small assessment while still supporting a coherent design system. CSS Modules would provide stronger file scoping but require broader file conventions; Tailwind, CSS-in-JS, or a component library would add setup and obscure how much of the design is purpose-built.
 
-**Influence of user input:** the request for an up-to-the-mark deliverable makes visual consistency, responsive behavior, and accessibility acceptance criteria rather than optional polish.
+**Quality impact:** visual consistency, responsive behavior, and accessibility are acceptance criteria rather than optional polish.
 
 ### Text Node Logic
 
@@ -91,7 +89,7 @@ The parser will recognize trimmed valid JavaScript identifiers inside double bra
 
 **Trade-offs:** deliberately supporting identifiers rather than arbitrary JavaScript expressions meets the stated requirement and avoids ambiguous Handle semantics. Clamping protects the canvas from unbounded nodes, while scrolling beyond the cap slightly limits full simultaneous visibility.
 
-**Influence of user input:** the emphasis on unit tests leads to pure parsing and sizing functions with explicit boundary cases rather than behavior embedded entirely in rendering code.
+**Quality impact:** pure parsing and sizing functions make boundary behavior explicit and independently testable.
 
 ### Backend Integration
 
@@ -101,7 +99,7 @@ The Submit component will select current nodes and edges from Zustand at click t
 
 **Trade-offs:** JSON POST is conventional for a structured pipeline and more maintainable than the supplied GET/form placeholder. Kahn's algorithm is linear in nodes plus edges and avoids a new runtime dependency. Strict reference validation catches corrupted pipelines early, although it creates an additional failure case the frontend must present clearly.
 
-**Influence of user input:** strong testing requirements motivate separate graph and transport tests, while ZIP/local execution needs favor minimal dependencies and explicit environment assumptions.
+**Quality impact:** graph logic and transport behavior will be tested separately, while minimal dependencies and explicit environment assumptions keep local execution reproducible.
 
 ## Quality, Testing, and Delivery Protocols
 
@@ -111,7 +109,7 @@ The Submit component will select current nodes and edges from Zustand at click t
 - Frontend tests will use the existing Jest/Create React App environment plus React Testing Library and `user-event`. React Flow/browser APIs will be mocked only at external boundaries; tests should assert user-visible behavior and state outcomes rather than internal implementation details.
 - Backend tests will use `pytest` and FastAPI's test client (or the compatible HTTPX test interface), with graph logic tested independently from endpoint behavior.
 - Important cases include ID generation, node definition rendering, field persistence, dynamic Handles, identifier edge cases, duplicate variables, sizing bounds, empty pipelines, disconnected graphs, chains, diamonds, self-loops, multi-node cycles, malformed JSON, duplicate IDs, dangling edges, success alerts, non-2xx responses, invalid responses, and network failures.
-- Coverage is a diagnostic, not the sole target. New decision-heavy logic should have direct branch and edge-case coverage; exclusions must be limited to framework/bootstrap code and documented.
+- Coverage is a diagnostic, not the sole target. Aim for at least 90% coverage across new decision-heavy logic, with direct branch and edge-case tests; exclusions must be limited to framework/bootstrap code and documented.
 - Tests must be deterministic, isolated, free of real network calls, and runnable from documented commands.
 
 ### Manual Verification Protocol
@@ -125,16 +123,12 @@ The Submit component will select current nodes and edges from Zustand at click t
 - Check keyboard focus, label activation, visible focus rings, contrast, common viewport sizes, console errors, and obvious canvas/drag regressions.
 - Record a concise manual test matrix and results in the eventual implementation/slice documentation.
 
-### Local Git and ZIP Protocol
+### Delivery Hygiene
 
-- Use the existing workspace-level repository for all implementation work so frontend, backend, root documentation, and test/support files share one coherent history.
-- Before the baseline commit, add a root `.gitignore` that excludes `.DS_Store`, dependencies, generated output, caches, coverage, secrets, virtual environments, and local-only files.
-- Work in small, coherent commits aligned with deliverable slices; keep tests in the same commit as the behavior they verify.
-- Do not commit `node_modules`, build output, caches, coverage artifacts, Python bytecode/virtual environments, secrets, local environment overrides, editor metadata, or OS-generated files. Maintain an appropriate root `.gitignore`.
-- Never rewrite or discard unrelated local changes. Check `git status` before and after each slice, inspect diffs, and avoid destructive Git commands.
-- Keep secrets out of tracked files; provide an example environment file if configuration is introduced.
-- Before packaging, run all automated checks from a clean working tree, perform the manual verification matrix, confirm setup documentation, and inspect the archive file list.
-- Create the submission ZIP from tracked project content while excluding `.git`, dependency folders, generated output, caches, coverage, secrets, and the ZIP itself. Re-extract it into a temporary directory and verify documented install/test/build commands there.
+- Keep dependencies, generated output, caches, coverage artifacts, local environment overrides, editor metadata, and secrets out of the deliverable.
+- Provide an example environment file if runtime configuration is introduced.
+- Before delivery, run all automated checks, complete the manual verification matrix, confirm setup documentation, and validate the project from a clean installation.
+- Package only source, configuration, tests, and documentation required to install, verify, and run the application.
 
 ### Definition of Done
 
@@ -147,7 +141,7 @@ A slice is done only when all of the following are true:
 - The affected behavior has been manually tested and the result recorded.
 - Accessibility and error states relevant to the slice have been checked.
 - Documentation and assumptions are updated when behavior or commands change.
-- The diff is scoped, reviewed, free of debug output and secrets, and committed coherently in the local Git history.
+- The change set is scoped, reviewed, and free of debug output, generated artifacts, and secrets.
 
 ## Deliverable Slices
 
@@ -294,14 +288,11 @@ A slice is done only when all of the following are true:
 - [ ] Keyboard navigation, focus visibility, labels, contrast, and common viewport widths have been checked.
 - [ ] Browser console and backend logs contain no unexplained errors or warnings during the verified workflow.
 
-### Repository and Handoff
+### Delivery Readiness
 
-- [ ] A clean, coherent local Git history exists, with tests committed beside behavior.
-- [ ] `git status` is clean at the intended submission revision.
-- [ ] `.gitignore` excludes dependencies, generated artifacts, caches, secrets, coverage, and local-only files.
 - [ ] Documentation contains exact install, run, test, build, environment, and verification commands.
 - [ ] No credentials, machine-specific paths, debug code, or accidental generated files are included.
-- [ ] The final ZIP excludes `.git` and generated/dependency content, has been inspected, and passes setup/tests/build after extraction into a temporary directory.
+- [ ] The final package contains only required source, configuration, tests, and documentation and passes setup/tests/build from a clean installation.
 
 ## Final Sanity Review
 
