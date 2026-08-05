@@ -1,0 +1,99 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { Position } from 'reactflow';
+import { useStore } from '../store';
+import { BaseNode } from './baseNode';
+
+jest.mock('reactflow', () => {
+  const React = require('react');
+
+  return {
+    Handle: ({ id, type, position, style }) => React.createElement('span', {
+      'data-testid': `handle-${id}`,
+      'data-handle-type': type,
+      'data-position': position,
+      style,
+    }),
+    Position: { Left: 'left', Right: 'right' },
+    addEdge: jest.fn(),
+    applyEdgeChanges: jest.fn(),
+    applyNodeChanges: jest.fn(),
+    MarkerType: { Arrow: 'arrow' },
+  };
+});
+
+describe('BaseNode', () => {
+  beforeEach(() => {
+    useStore.setState({
+      nodeIDs: {},
+      edges: [],
+      nodes: [{ id: 'example-1', data: {} }],
+    });
+  });
+
+  it('renders shared content and stable handle attributes', () => {
+    render(
+      <BaseNode
+        id="example-1"
+        title="Example"
+        description="Example description"
+        handles={[
+          { id: 'input', type: 'target', position: Position.Left, style: { top: '40%' } },
+          { id: 'output', type: 'source', position: Position.Right },
+        ]}
+      >
+        <span>Custom content</span>
+      </BaseNode>
+    );
+
+    expect(screen.getByText('Example')).toBeInTheDocument();
+    expect(screen.getByText('Example description')).toBeInTheDocument();
+    expect(screen.getByText('Custom content')).toBeInTheDocument();
+    expect(screen.getByTestId('handle-example-1-input')).toHaveAttribute('data-handle-type', 'target');
+    expect(screen.getByTestId('handle-example-1-input')).toHaveAttribute('data-position', 'left');
+    expect(screen.getByTestId('handle-example-1-input')).toHaveStyle({ top: '40%' });
+    expect(screen.getByTestId('handle-example-1-output')).toHaveAttribute('data-position', 'right');
+  });
+
+  it('renders accessible field types and persists normalized values', () => {
+    const fields = [
+      { name: 'name', label: 'Name', defaultValue: 'Untitled' },
+      { name: 'mode', label: 'Mode', type: 'select', defaultValue: 'fast', options: ['fast', { label: 'Careful', value: 'safe' }] },
+      { name: 'notes', label: 'Notes', type: 'textarea', defaultValue: '', rows: 4 },
+      { name: 'limit', label: 'Limit', type: 'number', defaultValue: 1 },
+    ];
+    render(<BaseNode id="example-1" title="Example" fields={fields} />);
+
+    expect(screen.getByLabelText('Name')).toHaveValue('Untitled');
+    expect(screen.getByLabelText('Mode')).toHaveValue('fast');
+    expect(screen.getByLabelText('Notes')).toHaveAttribute('rows', '4');
+    expect(screen.getByRole('option', { name: 'Careful' })).toHaveValue('safe');
+
+    fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Renamed' } });
+    fireEvent.change(screen.getByLabelText('Mode'), { target: { value: 'safe' } });
+    fireEvent.change(screen.getByLabelText('Notes'), { target: { value: 'Remember this' } });
+    fireEvent.change(screen.getByLabelText('Limit'), { target: { value: '12' } });
+
+    expect(useStore.getState().nodes[0].data).toEqual({
+      name: 'Renamed',
+      mode: 'safe',
+      notes: 'Remember this',
+      limit: 12,
+    });
+
+    fireEvent.change(screen.getByLabelText('Limit'), { target: { value: '' } });
+    expect(useStore.getState().nodes[0].data.limit).toBe('');
+  });
+
+  it('uses incoming node data instead of field defaults', () => {
+    render(
+      <BaseNode
+        id="example-1"
+        title="Example"
+        data={{ name: 'Saved value' }}
+        fields={[{ name: 'name', label: 'Name', defaultValue: 'Default value' }]}
+      />
+    );
+
+    expect(screen.getByLabelText('Name')).toHaveValue('Saved value');
+  });
+});

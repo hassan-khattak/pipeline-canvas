@@ -1,0 +1,44 @@
+.base-node {
+  box-sizing: border-box;
+  width: 200px;
+  min-height: 80px;
+  padding: 10px;
+  border: 1px solid #1c2536;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1c2536;
+}
+
+.base-node__header,
+.base-node__body,
+.base-node__field {
+  display: flex;
+  flex-direction: column;
+}
+
+.base-node__header,
+.base-node__body {
+  gap: 8px;
+}
+
+.base-node__body {
+  margin-top: 8px;
+}
+
+.base-node__description,
+.base-node__label {
+  font-size: 12px;
+}
+
+.base-node__field {
+  gap: 4px;
+}
+
+.base-node__control {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.base-node__content {
+  font-size: 13px;
+}
