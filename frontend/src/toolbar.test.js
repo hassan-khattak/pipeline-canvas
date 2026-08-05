@@ -6,8 +6,8 @@ describe('PipelineToolbar', () => {
   it('renders all registered nodes in registry order', () => {
     render(<PipelineToolbar />);
 
-    expect(screen.getAllByText(/Input|LLM|Output|Text/).map((element) => element.textContent))
-      .toEqual(['Input', 'LLM', 'Output', 'Text']);
+    expect(screen.getAllByText(/Input|LLM|Output|Text|API|Filter|Merge|Note|Database/).map((element) => element.textContent))
+      .toEqual(['Input', 'LLM', 'Output', 'Text', 'API', 'Filter', 'Merge', 'Note', 'Database']);
   });
 });
 

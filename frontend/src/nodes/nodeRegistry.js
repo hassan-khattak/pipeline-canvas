@@ -2,6 +2,7 @@ import { InputNode } from './inputNode';
 import { LLMNode } from './llmNode';
 import { OutputNode } from './outputNode';
 import { TextNode } from './textNode';
+import { demonstrationNodeDefinitions } from './demonstrationNodes';
 
 export const nodeDefinitions = [
   {
@@ -42,6 +43,7 @@ export const nodeDefinitions = [
     component: TextNode,
     initialData: (id) => ({ id, nodeType: 'text', text: '{{input}}' }),
   },
+  ...demonstrationNodeDefinitions,
 ];
 
 const definitionsByType = Object.fromEntries(

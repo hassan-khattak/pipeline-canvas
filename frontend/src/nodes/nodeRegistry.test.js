@@ -8,7 +8,10 @@ import {
 } from './nodeRegistry';
 
 describe('node registry', () => {
-  const expectedTypes = ['customInput', 'llm', 'customOutput', 'text'];
+  const expectedTypes = [
+    'customInput', 'llm', 'customOutput', 'text',
+    'api', 'filter', 'merge', 'note', 'database',
+  ];
 
   it('contains complete and uniquely typed definitions', () => {
     const types = nodeDefinitions.map(({ type }) => type);
@@ -29,7 +32,9 @@ describe('node registry', () => {
   it('derives matching React Flow and toolbar mappings', () => {
     expect(Object.keys(nodeTypes)).toEqual(expectedTypes);
     expect(toolbarNodes.map(({ type }) => type)).toEqual(expectedTypes);
-    expect(toolbarNodes.map(({ label }) => label)).toEqual(['Input', 'LLM', 'Output', 'Text']);
+    expect(toolbarNodes.map(({ label }) => label)).toEqual([
+      'Input', 'LLM', 'Output', 'Text', 'API', 'Filter', 'Merge', 'Note', 'Database',
+    ]);
 
     nodeDefinitions.forEach(({ type, component }) => {
       expect(nodeTypes[type]).toBe(component);
@@ -58,6 +63,19 @@ describe('node registry', () => {
 
     first.data.inputType = 'File';
     expect(second.data.inputType).toBe('Text');
+  });
+
+  it('returns fresh initial data for every registered node instance', () => {
+    nodeDefinitions.forEach(({ type }) => {
+      const first = createRegisteredNode({ id: `${type}-1`, type, position: { x: 0, y: 0 } });
+      const second = createRegisteredNode({ id: `${type}-2`, type, position: { x: 0, y: 0 } });
+
+      expect(first.data).not.toBe(second.data);
+      expect(first.data.id).toBe(`${type}-1`);
+      expect(second.data.id).toBe(`${type}-2`);
+      expect(first.data.nodeType).toBe(type);
+      expect(second.data.nodeType).toBe(type);
+    });
   });
 
   it.each([
