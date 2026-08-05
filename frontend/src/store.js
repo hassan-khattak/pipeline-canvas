@@ -1,5 +1,3 @@
-// store.js
-
 import { create } from "zustand";
 import {
     addEdge,
@@ -9,6 +7,7 @@ import {
   } from 'reactflow';
 
 export const useStore = create((set, get) => ({
+    nodeIDs: {},
     nodes: [],
     edges: [],
     getNodeID: (type) => {
@@ -21,34 +20,40 @@ export const useStore = create((set, get) => ({
         return `${type}-${newIDs[type]}`;
     },
     addNode: (node) => {
-        set({
-            nodes: [...get().nodes, node]
-        });
+        set((state) => ({
+            nodes: [...state.nodes, node]
+        }));
     },
     onNodesChange: (changes) => {
-      set({
-        nodes: applyNodeChanges(changes, get().nodes),
-      });
+      set((state) => ({
+        nodes: applyNodeChanges(changes, state.nodes),
+      }));
     },
     onEdgesChange: (changes) => {
-      set({
-        edges: applyEdgeChanges(changes, get().edges),
-      });
+      set((state) => ({
+        edges: applyEdgeChanges(changes, state.edges),
+      }));
     },
     onConnect: (connection) => {
-      set({
-        edges: addEdge({...connection, type: 'smoothstep', animated: true, markerEnd: {type: MarkerType.Arrow, height: '20px', width: '20px'}}, get().edges),
-      });
+      set((state) => ({
+        edges: addEdge({...connection, type: 'smoothstep', animated: true, markerEnd: {type: MarkerType.Arrow, height: '20px', width: '20px'}}, state.edges),
+      }));
     },
     updateNodeField: (nodeId, fieldName, fieldValue) => {
-      set({
-        nodes: get().nodes.map((node) => {
-          if (node.id === nodeId) {
-            node.data = { ...node.data, [fieldName]: fieldValue };
-          }
-  
-          return node;
-        }),
+      set((state) => {
+        const nodeIndex = state.nodes.findIndex((node) => node.id === nodeId);
+
+        if (nodeIndex === -1) {
+          return {};
+        }
+
+        return {
+          nodes: state.nodes.map((node, index) => (
+            index === nodeIndex
+              ? { ...node, data: { ...node.data, [fieldName]: fieldValue } }
+              : node
+          )),
+        };
       });
     },
   }));
