@@ -7,14 +7,21 @@ jest.mock('reactflow', () => {
   const React = require('react');
   const project = jest.fn(({ x, y }) => ({ x: x + 10, y: y + 20 }));
 
-  const ReactFlow = ({ children, onDragOver, onDrop, onInit }) => {
+  const ReactFlow = ({ children, className, connectionLineStyle, connectionLineType, onDragOver, onDrop, onInit }) => {
     React.useEffect(() => {
       onInit({ project });
     }, [onInit]);
 
     return React.createElement(
       'div',
-      { 'data-testid': 'react-flow', onDragOver, onDrop },
+      {
+        'data-testid': 'react-flow',
+        'data-class-name': className,
+        'data-connection-line-type': connectionLineType,
+        'data-connection-stroke': connectionLineStyle?.stroke,
+        onDragOver,
+        onDrop,
+      },
       children
     );
   };
@@ -23,9 +30,22 @@ jest.mock('reactflow', () => {
     __esModule: true,
     default: ReactFlow,
     __project: project,
-    Background: () => null,
-    Controls: () => null,
-    MiniMap: () => null,
+    Background: ({ color, gap, size }) => React.createElement('div', {
+      'data-testid': 'flow-background',
+      'data-color': color,
+      'data-gap': gap,
+      'data-size': size,
+    }),
+    Controls: ({ showInteractive }) => React.createElement('div', {
+      'data-testid': 'flow-controls',
+      'data-show-interactive': String(showInteractive),
+    }),
+    MiniMap: ({ maskColor, pannable, zoomable }) => React.createElement('div', {
+      'data-testid': 'flow-minimap',
+      'data-mask-color': maskColor,
+      'data-pannable': String(pannable),
+      'data-zoomable': String(zoomable),
+    }),
     Handle: () => null,
     Position: { Left: 'left', Right: 'right' },
     MarkerType: { Arrow: 'arrow' },
@@ -45,6 +65,21 @@ describe('PipelineUI registry integration', () => {
     __project.mockClear();
     __project.mockImplementation(({ x, y }) => ({ x: x + 10, y: y + 20 }));
     useStore.setState({ nodeIDs: {}, nodes: [], edges: [] });
+  });
+
+  it('renders a labeled, configured empty workspace', () => {
+    render(<PipelineUI />);
+
+    expect(screen.getByRole('region', { name: 'Pipeline canvas' })).toHaveClass('pipeline-canvas');
+    expect(screen.getByText('Start building your pipeline')).toBeInTheDocument();
+    expect(screen.getByTestId('react-flow')).toHaveAttribute('data-class-name', 'pipeline-flow');
+    expect(screen.getByTestId('react-flow')).toHaveAttribute('data-connection-line-type', 'smoothstep');
+    expect(screen.getByTestId('react-flow')).toHaveAttribute('data-connection-stroke', '#635bff');
+    expect(screen.getByTestId('flow-background')).toHaveAttribute('data-color', '#c9cce2');
+    expect(screen.getByTestId('flow-background')).toHaveAttribute('data-gap', '20');
+    expect(screen.getByTestId('flow-controls')).toHaveAttribute('data-show-interactive', 'false');
+    expect(screen.getByTestId('flow-minimap')).toHaveAttribute('data-pannable', 'true');
+    expect(screen.getByTestId('flow-minimap')).toHaveAttribute('data-zoomable', 'true');
   });
 
   it('projects and creates a registered node from valid drag data', async () => {
@@ -71,6 +106,7 @@ describe('PipelineUI registry integration', () => {
         data: { id: 'text-1', nodeType: 'text', text: '{{input}}' },
       },
     ]);
+    expect(screen.queryByText('Start building your pipeline')).not.toBeInTheDocument();
   });
 
   it.each(['', 'not-json', JSON.stringify({ nodeType: 'unknown' })])(

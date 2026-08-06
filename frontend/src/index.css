@@ -386,6 +386,140 @@ code {
   --node-accent-soft: #eef2f6;
 }
 
+.pipeline-canvas {
+  position: relative;
+  width: 100%;
+  height: clamp(32rem, 65vh, 52rem);
+  min-height: 32rem;
+  overflow: hidden;
+  background: var(--color-canvas);
+}
+
+.pipeline-flow {
+  background:
+    radial-gradient(circle at 80% 0%, rgb(99 91 255 / 5%), transparent 24rem),
+    var(--color-canvas);
+}
+
+.pipeline-flow .react-flow__pane {
+  cursor: grab;
+}
+
+.pipeline-flow .react-flow__pane:active {
+  cursor: grabbing;
+}
+
+.pipeline-flow .react-flow__controls {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.pipeline-flow .react-flow__controls-button {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.pipeline-flow .react-flow__controls-button:last-child {
+  border-bottom: 0;
+}
+
+.pipeline-flow .react-flow__controls-button:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.pipeline-flow .react-flow__controls-button:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+.pipeline-flow .react-flow__minimap {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.pipeline-flow .react-flow__edge-path,
+.pipeline-flow .react-flow__connection-path {
+  stroke: var(--color-primary);
+  stroke-width: 2;
+}
+
+.pipeline-flow .react-flow__edge:hover .react-flow__edge-path,
+.pipeline-flow .react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--color-primary-hover);
+  stroke-width: 3;
+}
+
+.pipeline-flow .react-flow__node {
+  transition: filter var(--transition-fast), transform var(--transition-fast);
+}
+
+.pipeline-flow .react-flow__node:hover {
+  filter: drop-shadow(0 8px 12px rgb(43 46 74 / 10%));
+}
+
+.pipeline-flow .react-flow__node.selected {
+  filter: drop-shadow(0 10px 16px rgb(99 91 255 / 18%));
+}
+
+.pipeline-flow .react-flow__selection,
+.pipeline-flow .react-flow__nodesselection-rect {
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: rgb(99 91 255 / 8%);
+}
+
+.pipeline-empty-state {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  width: min(26rem, calc(100% - 3rem));
+  align-items: center;
+  padding: var(--space-6);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: rgb(255 255 255 / 76%);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  pointer-events: none;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  flex-direction: column;
+  gap: var(--space-2);
+  backdrop-filter: blur(8px);
+}
+
+.pipeline-empty-state strong {
+  color: var(--color-text);
+  font-size: var(--text-md);
+}
+
+.pipeline-empty-state__mark {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: var(--text-xl);
+  line-height: 1;
+}
+
 @media (max-width: 640px) {
   .app-header {
     align-items: flex-start;

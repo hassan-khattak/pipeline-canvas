@@ -2,10 +2,16 @@ import { useState, useRef, useCallback } from 'react';
 import ReactFlow, { Controls, Background, MiniMap } from 'reactflow';
 import { useStore } from './store';
 import { createRegisteredNode, nodeTypes, parseNodeType } from './nodes/nodeRegistry';
+import {
+  canvasBackground,
+  connectionLineStyle,
+  getMiniMapNodeColor,
+  miniMapConfig,
+} from './canvasConfig';
 
 import 'reactflow/dist/style.css';
 
-const gridSize = 20;
+const gridSize = canvasBackground.gap;
 const proOptions = { hideAttribution: true };
 export const PipelineUI = () => {
     const reactFlowWrapper = useRef(null);
@@ -51,8 +57,14 @@ export const PipelineUI = () => {
 
     return (
         <>
-        <div ref={reactFlowWrapper} style={{width: '100%', height: '70vh'}}>
+        <div
+            ref={reactFlowWrapper}
+            className="pipeline-canvas"
+            role="region"
+            aria-label="Pipeline canvas"
+        >
             <ReactFlow
+                className="pipeline-flow"
                 nodes={nodes}
                 edges={edges}
                 onNodesChange={onNodesChange}
@@ -65,10 +77,27 @@ export const PipelineUI = () => {
                 proOptions={proOptions}
                 snapGrid={[gridSize, gridSize]}
                 connectionLineType='smoothstep'
+                connectionLineStyle={connectionLineStyle}
             >
-                <Background color="#aaa" gap={gridSize} />
-                <Controls />
-                <MiniMap />
+                <Background
+                    color={canvasBackground.color}
+                    gap={canvasBackground.gap}
+                    size={canvasBackground.size}
+                />
+                <Controls showInteractive={false} />
+                <MiniMap
+                    nodeColor={getMiniMapNodeColor}
+                    maskColor={miniMapConfig.maskColor}
+                    pannable
+                    zoomable
+                />
+                {nodes.length === 0 && (
+                  <div className="pipeline-empty-state" aria-live="polite">
+                    <span className="pipeline-empty-state__mark" aria-hidden="true">+</span>
+                    <strong>Start building your pipeline</strong>
+                    <span>Drag a node from the library and drop it anywhere on the canvas.</span>
+                  </div>
+                )}
             </ReactFlow>
         </div>
         </>
