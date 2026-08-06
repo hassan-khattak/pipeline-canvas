@@ -50,4 +50,12 @@ describe('DraggableNode', () => {
     fireEvent.dragEnd(draggable, { dataTransfer });
     expect(draggable).not.toHaveClass('node-catalog-card--dragging');
   });
+
+  it('uses a neutral marker for an unrecognized presentation category', () => {
+    render(<DraggableNode type="custom" label="Custom" category="unrecognized" />);
+
+    expect(screen.getByText('NODE')).toBeInTheDocument();
+    expect(screen.getByRole('listitem', { name: 'Custom node. Drag to the pipeline canvas.' }))
+      .toHaveClass('node-catalog-card--unrecognized');
+  });
 });

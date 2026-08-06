@@ -197,3 +197,9 @@ textarea.base-node__control {
   box-shadow: 0 16px 32px rgb(43 46 74 / 18%);
   transform: rotate(0.2deg) scale(1.01);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .react-flow__node.dragging .base-node {
+    transform: none;
+  }
+}

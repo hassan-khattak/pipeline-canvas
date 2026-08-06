@@ -41,6 +41,7 @@ describe('BaseNode', () => {
         handles={[
           { id: 'input', label: 'Incoming value', type: 'target', position: Position.Left, style: { top: '40%' } },
           { id: 'output', label: 'Result', type: 'source', position: Position.Right },
+          { id: 'raw', type: 'source', position: Position.Right },
         ]}
       >
         <span>Custom content</span>
@@ -57,6 +58,8 @@ describe('BaseNode', () => {
     expect(screen.getByTestId('handle-example-1-input')).toHaveStyle({ top: '40%' });
     expect(screen.getByTestId('handle-example-1-output')).toHaveAttribute('data-position', 'right');
     expect(screen.getByTestId('handle-example-1-output')).toHaveAccessibleName('Output handle: Result');
+    expect(screen.getByTestId('handle-example-1-raw')).toHaveAccessibleName('Output handle: raw');
+    expect(screen.getByTestId('handle-example-1-raw')).toHaveAttribute('title', 'raw');
     expect(screen.queryByText('Incoming value')).not.toBeInTheDocument();
     expect(screen.queryByText('Result')).not.toBeInTheDocument();
     expect(screen.getByTestId('node-example-1')).toHaveClass('base-node--default');
@@ -67,6 +70,7 @@ describe('BaseNode', () => {
       { name: 'name', label: 'Name', defaultValue: 'Untitled' },
       { name: 'mode', label: 'Mode', type: 'select', defaultValue: 'fast', options: ['fast', { label: 'Careful', value: 'safe' }] },
       { name: 'notes', label: 'Notes', type: 'textarea', defaultValue: '', rows: 4 },
+      { name: 'summary', label: 'Summary', type: 'textarea' },
       { name: 'limit', label: 'Limit', type: 'number', defaultValue: 1 },
     ];
     render(<BaseNode id="example-1" title="Example" fields={fields} />);
@@ -74,6 +78,8 @@ describe('BaseNode', () => {
     expect(screen.getByLabelText('Name')).toHaveValue('Untitled');
     expect(screen.getByLabelText('Mode')).toHaveValue('fast');
     expect(screen.getByLabelText('Notes')).toHaveAttribute('rows', '4');
+    expect(screen.getByLabelText('Summary')).toHaveValue('');
+    expect(screen.getByLabelText('Summary')).toHaveAttribute('rows', '3');
     expect(screen.getByRole('option', { name: 'Careful' })).toHaveValue('safe');
 
     fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Renamed' } });

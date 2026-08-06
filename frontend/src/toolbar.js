@@ -1,5 +1,3 @@
-// toolbar.js
-
 import { DraggableNode } from './draggableNode';
 import { toolbarNodes } from './nodes/nodeRegistry';
 

@@ -1,5 +1,3 @@
-import { useState } from 'react';
-
 const categoryMarks = {
   input: 'IN',
   output: 'OUT',
@@ -10,21 +8,20 @@ const categoryMarks = {
 };
 
 export const DraggableNode = ({ type, label, category }) => {
-    const [isDragging, setIsDragging] = useState(false);
-
     const onDragStart = (event, nodeType) => {
       const appData = { nodeType };
-      setIsDragging(true);
+      event.currentTarget.classList.add('node-catalog-card--dragging');
       event.dataTransfer.setData('application/reactflow', JSON.stringify(appData));
       event.dataTransfer.effectAllowed = 'move';
     };
 
-    const onDragEnd = () => setIsDragging(false);
+    const onDragEnd = (event) => {
+      event.currentTarget.classList.remove('node-catalog-card--dragging');
+    };
 
     const classNames = [
       'node-catalog-card',
       `node-catalog-card--${category}`,
-      isDragging ? 'node-catalog-card--dragging' : '',
     ].filter(Boolean).join(' ');
   
     return (
@@ -51,4 +48,3 @@ export const DraggableNode = ({ type, label, category }) => {
       </div>
     );
   };
-  

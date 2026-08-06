@@ -63,7 +63,7 @@ const noteConfig = {
   description: 'Document a pipeline decision.',
   category: 'utility',
   fields: [
-    { name: 'note', label: 'Note', type: 'textarea', defaultValue: '', rows: 4 },
+    { name: 'note', label: 'Note', type: 'textarea' },
   ],
   handles: [],
 };

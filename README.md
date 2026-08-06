@@ -114,6 +114,7 @@ For specialized behavior, create a focused component that composes `BaseNode` an
 
 - Frontend state is managed with Zustand and rendered through React Flow.
 - Editable node fields persist directly into Zustand node data.
+- The interface uses CSS custom properties, responsive layouts, visible focus states, and reduced-motion support without a UI framework.
 - The planned API contract is `POST /pipelines/parse` with a JSON body containing `nodes` and `edges`.
-- Local environments, dependencies, builds, caches, coverage output, secrets, and ZIP archives are excluded through the root `.gitignore`.
+- Local environments, dependencies, builds, caches, coverage output, secrets, and archives are excluded through the root `.gitignore`.
 - Do not commit secrets or generated dependency/build directories.

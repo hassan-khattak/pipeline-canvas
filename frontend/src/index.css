@@ -479,18 +479,6 @@ code {
   stroke-width: 3;
 }
 
-.pipeline-flow .react-flow__node {
-  transition: filter var(--transition-fast), transform var(--transition-fast);
-}
-
-.pipeline-flow .react-flow__node:hover {
-  filter: drop-shadow(0 8px 12px rgb(43 46 74 / 10%));
-}
-
-.pipeline-flow .react-flow__node.selected {
-  filter: drop-shadow(0 10px 16px rgb(99 91 255 / 18%));
-}
-
 .pipeline-flow .react-flow__selection,
 .pipeline-flow .react-flow__nodesselection-rect {
   border: 1px solid var(--color-primary);
@@ -538,6 +526,24 @@ code {
   line-height: 1;
 }
 
+@media (max-width: 900px) {
+  .app-header,
+  .app-main,
+  .app-actions {
+    padding-right: var(--space-4);
+    padding-left: var(--space-4);
+  }
+
+  .node-catalog__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pipeline-canvas {
+    height: clamp(30rem, 62vh, 44rem);
+    min-height: 30rem;
+  }
+}
+
 @media (max-width: 640px) {
   .app-header {
     align-items: flex-start;
@@ -577,10 +583,58 @@ code {
   .node-catalog__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .pipeline-canvas {
+    height: 60vh;
+    min-height: 27rem;
+  }
+
+  .pipeline-flow .react-flow__controls-button {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .pipeline-flow .react-flow__minimap {
+    max-width: 8.5rem;
+    max-height: 6rem;
+  }
 }
 
 @media (max-width: 420px) {
+  .app-brand-mark {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .app-title {
+    font-size: 1.5rem;
+  }
+
+  .app-subtitle {
+    display: none;
+  }
+
   .node-catalog__list {
     grid-template-columns: 1fr;
+  }
+
+  .pipeline-empty-state {
+    width: calc(100% - 2rem);
+    padding: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .pipeline-flow .react-flow__edge.animated path {
+    animation: none !important;
   }
 }
