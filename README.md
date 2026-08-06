@@ -71,14 +71,37 @@ Expected response:
 
 ## Tests
 
-The starter project does not yet contain project-specific automated tests. Unit and endpoint test suites will be added alongside each implementation slice defined in `plan.md`.
-
-The intended commands will be documented here as those suites are introduced. The existing frontend test runner can be started with:
+Run the frontend unit and component tests once in non-watch mode:
 
 ```bash
 cd frontend
-npm test
+CI=true npm test -- --watchAll=false --runInBand
 ```
+
+Run the same suite with coverage:
+
+```bash
+cd frontend
+CI=true npm test -- --watchAll=false --runInBand --coverage
+```
+
+Backend tests will be added with the backend integration slice.
+
+## Adding a Node
+
+The node registry in `frontend/src/nodes/nodeRegistry.js` is the source of truth for React Flow rendering, toolbar entries, and initial node data.
+
+For a configuration-driven node:
+
+1. Define its type, title, description, category, fields, and Handles.
+2. Create its component with `createConfiguredNode` from `frontend/src/nodes/configuredNode.js`.
+3. Provide an `initialData(id)` factory so each instance receives independent defaults.
+4. Add the definition to `nodeDefinitions` directly or through a grouped definition module such as `demonstrationNodes.js`.
+5. Add tests for defaults, fields, state updates, and Handle IDs/types/positions.
+
+The toolbar and React Flow `nodeTypes` mapping are derived automatically from the registry; they should not be edited separately.
+
+For specialized behavior, create a focused component that composes `BaseNode` and supplies custom children or dynamic Handles. Shared shell, field, and Handle markup should remain in `BaseNode`.
 
 ## Assessment Goals
 
@@ -90,6 +113,7 @@ npm test
 ## Development Notes
 
 - Frontend state is managed with Zustand and rendered through React Flow.
+- Editable node fields persist directly into Zustand node data.
 - The planned API contract is `POST /pipelines/parse` with a JSON body containing `nodes` and `edges`.
 - Local environments, dependencies, builds, caches, coverage output, secrets, and ZIP archives are excluded through the root `.gitignore`.
 - Do not commit secrets or generated dependency/build directories.
