@@ -1,32 +1,53 @@
-// draggableNode.js
+import { useState } from 'react';
 
-export const DraggableNode = ({ type, label }) => {
+const categoryMarks = {
+  input: 'IN',
+  output: 'OUT',
+  processor: 'FX',
+  integration: 'API',
+  text: 'TXT',
+  utility: 'NOTE',
+};
+
+export const DraggableNode = ({ type, label, category }) => {
+    const [isDragging, setIsDragging] = useState(false);
+
     const onDragStart = (event, nodeType) => {
-      const appData = { nodeType }
-      event.target.style.cursor = 'grabbing';
+      const appData = { nodeType };
+      setIsDragging(true);
       event.dataTransfer.setData('application/reactflow', JSON.stringify(appData));
       event.dataTransfer.effectAllowed = 'move';
     };
+
+    const onDragEnd = () => setIsDragging(false);
+
+    const classNames = [
+      'node-catalog-card',
+      `node-catalog-card--${category}`,
+      isDragging ? 'node-catalog-card--dragging' : '',
+    ].filter(Boolean).join(' ');
   
     return (
       <div
-        className={type}
+        className={classNames}
+        data-category={category}
+        data-node-type={type}
         onDragStart={(event) => onDragStart(event, type)}
-        onDragEnd={(event) => (event.target.style.cursor = 'grab')}
-        style={{ 
-          cursor: 'grab', 
-          minWidth: '80px', 
-          height: '60px',
-          display: 'flex', 
-          alignItems: 'center', 
-          borderRadius: '8px',
-          backgroundColor: '#1C2536',
-          justifyContent: 'center', 
-          flexDirection: 'column'
-        }} 
+        onDragEnd={onDragEnd}
+        role="listitem"
+        tabIndex="0"
+        aria-label={`${label} node. Drag to the pipeline canvas.`}
+        aria-describedby="node-catalog-instructions"
         draggable
       >
-          <span style={{ color: '#fff' }}>{label}</span>
+          <span className="node-catalog-card__mark" aria-hidden="true">
+            {categoryMarks[category] ?? 'NODE'}
+          </span>
+          <span className="node-catalog-card__content">
+            <strong className="node-catalog-card__label">{label}</strong>
+            <span className="node-catalog-card__category">{category}</span>
+          </span>
+          <span className="node-catalog-card__grip" aria-hidden="true">⠿</span>
       </div>
     );
   };
