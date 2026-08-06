@@ -14,7 +14,7 @@ export const InputNode = ({ id, data }) => {
         { name: 'inputName', label: 'Name', defaultValue: id.replace('customInput-', 'input_') },
         { name: 'inputType', label: 'Type', type: 'select', defaultValue: 'Text', options: ['Text', 'File'] },
       ]}
-      handles={[{ id: 'value', type: 'source', position: Position.Right }]}
+      handles={[{ id: 'value', label: 'Value', type: 'source', position: Position.Right }]}
     />
   );
 }

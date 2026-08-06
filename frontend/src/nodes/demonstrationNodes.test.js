@@ -44,6 +44,7 @@ describe('demonstration nodes', () => {
     const { id } = renderNode('api');
 
     expect(screen.getByText('API')).toBeInTheDocument();
+    expect(screen.getByTestId(`node-${id}`)).toHaveClass('base-node--integration');
     expect(screen.getByLabelText('Method')).toHaveValue('GET');
     expect(screen.getByLabelText('Endpoint')).toHaveValue('https://api.example.com');
     expectHandle(`${id}-request`, 'target', 'left');
@@ -60,6 +61,7 @@ describe('demonstration nodes', () => {
   it('renders and updates the Filter node with multiple inputs and outputs', () => {
     const { id } = renderNode('filter');
 
+    expect(screen.getByTestId(`node-${id}`)).toHaveClass('base-node--processor');
     expect(screen.getByLabelText('Operator')).toHaveValue('equals');
     expect(screen.getByLabelText('Compare value')).toHaveValue('');
     expectHandle(`${id}-data`, 'target', 'left');
@@ -78,6 +80,7 @@ describe('demonstration nodes', () => {
   it('renders and updates the Merge node with two inputs', () => {
     const { id } = renderNode('merge');
 
+    expect(screen.getByTestId(`node-${id}`)).toHaveClass('base-node--processor');
     expect(screen.getByLabelText('Strategy')).toHaveValue('append');
     expectHandle(`${id}-first`, 'target', 'left');
     expectHandle(`${id}-second`, 'target', 'left');
@@ -88,8 +91,9 @@ describe('demonstration nodes', () => {
   });
 
   it('renders an editable Note node without Handles', () => {
-    renderNode('note');
+    const { id } = renderNode('note');
 
+    expect(screen.getByTestId(`node-${id}`)).toHaveClass('base-node--utility');
     expect(screen.getByLabelText('Note')).toHaveValue('');
     expect(screen.queryAllByTestId(/^handle-/)).toHaveLength(0);
 
@@ -100,6 +104,7 @@ describe('demonstration nodes', () => {
   it('renders and updates the Database node', () => {
     const { id } = renderNode('database');
 
+    expect(screen.getByTestId(`node-${id}`)).toHaveClass('base-node--integration');
     expect(screen.getByLabelText('Database')).toHaveValue('PostgreSQL');
     expect(screen.getByLabelText('Operation')).toHaveValue('Query');
     expectHandle(`${id}-query`, 'target', 'left');

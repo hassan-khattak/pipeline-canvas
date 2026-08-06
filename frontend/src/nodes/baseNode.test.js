@@ -7,11 +7,13 @@ jest.mock('reactflow', () => {
   const React = require('react');
 
   return {
-    Handle: ({ id, type, position, style }) => React.createElement('span', {
+    Handle: ({ id, type, position, style, ...props }) => React.createElement('span', {
       'data-testid': `handle-${id}`,
       'data-handle-type': type,
       'data-position': position,
       style,
+      'aria-label': props['aria-label'],
+      title: props.title,
     }),
     Position: { Left: 'left', Right: 'right' },
     addEdge: jest.fn(),
@@ -37,8 +39,8 @@ describe('BaseNode', () => {
         title="Example"
         description="Example description"
         handles={[
-          { id: 'input', type: 'target', position: Position.Left, style: { top: '40%' } },
-          { id: 'output', type: 'source', position: Position.Right },
+          { id: 'input', label: 'Incoming value', type: 'target', position: Position.Left, style: { top: '40%' } },
+          { id: 'output', label: 'Result', type: 'source', position: Position.Right },
         ]}
       >
         <span>Custom content</span>
@@ -50,8 +52,14 @@ describe('BaseNode', () => {
     expect(screen.getByText('Custom content')).toBeInTheDocument();
     expect(screen.getByTestId('handle-example-1-input')).toHaveAttribute('data-handle-type', 'target');
     expect(screen.getByTestId('handle-example-1-input')).toHaveAttribute('data-position', 'left');
+    expect(screen.getByTestId('handle-example-1-input')).toHaveAccessibleName('Input handle: Incoming value');
+    expect(screen.getByTestId('handle-example-1-input')).toHaveAttribute('title', 'Incoming value');
     expect(screen.getByTestId('handle-example-1-input')).toHaveStyle({ top: '40%' });
     expect(screen.getByTestId('handle-example-1-output')).toHaveAttribute('data-position', 'right');
+    expect(screen.getByTestId('handle-example-1-output')).toHaveAccessibleName('Output handle: Result');
+    expect(screen.queryByText('Incoming value')).not.toBeInTheDocument();
+    expect(screen.queryByText('Result')).not.toBeInTheDocument();
+    expect(screen.getByTestId('node-example-1')).toHaveClass('base-node--default');
   });
 
   it('renders accessible field types and persists normalized values', () => {

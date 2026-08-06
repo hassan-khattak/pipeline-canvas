@@ -11,7 +11,7 @@ export const TextNode = ({ id, data }) => {
       title="Text"
       category="text"
       fields={[{ name: 'text', label: 'Text', defaultValue: '{{input}}' }]}
-      handles={[{ id: 'output', type: 'source', position: Position.Right }]}
+      handles={[{ id: 'output', label: 'Text', type: 'source', position: Position.Right }]}
     />
   );
 }

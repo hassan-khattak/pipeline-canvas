@@ -3,7 +3,7 @@
 export const SubmitButton = () => {
 
     return (
-        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+        <div className="submit-action">
             <button type="submit">Submit</button>
         </div>
     );

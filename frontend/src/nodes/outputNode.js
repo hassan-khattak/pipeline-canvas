@@ -20,7 +20,7 @@ export const OutputNode = ({ id, data }) => {
           options: ['Text', { label: 'Image', value: 'File' }],
         },
       ]}
-      handles={[{ id: 'value', type: 'target', position: Position.Left }]}
+      handles={[{ id: 'value', label: 'Value', type: 'target', position: Position.Left }]}
     />
   );
 }

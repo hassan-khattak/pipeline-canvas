@@ -12,9 +12,9 @@ export const LLMNode = ({ id, data }) => {
       title="LLM"
       category="processor"
       handles={[
-        { id: 'system', type: 'target', position: Position.Left, style: { top: `${100/3}%` } },
-        { id: 'prompt', type: 'target', position: Position.Left, style: { top: `${200/3}%` } },
-        { id: 'response', type: 'source', position: Position.Right },
+        { id: 'system', label: 'System', type: 'target', position: Position.Left, style: { top: `${100/3}%` } },
+        { id: 'prompt', label: 'Prompt', type: 'target', position: Position.Left, style: { top: `${200/3}%` } },
+        { id: 'response', label: 'Response', type: 'source', position: Position.Right },
       ]}
     >
       <span>This is a LLM.</span>

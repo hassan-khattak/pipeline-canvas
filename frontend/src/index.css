@@ -11,6 +11,18 @@
   --color-primary-soft: #eeedff;
   --color-focus: #7c75ff;
   --color-on-primary: #ffffff;
+  --category-input: #0f8f79;
+  --category-input-soft: #e5f7f2;
+  --category-output: #d14d72;
+  --category-output-soft: #fcebf0;
+  --category-processor: #7257d9;
+  --category-processor-soft: #f0edff;
+  --category-integration: #2577c9;
+  --category-integration-soft: #e8f3ff;
+  --category-text: #a56613;
+  --category-text-soft: #fff6db;
+  --category-utility: #64748b;
+  --category-utility-soft: #eef2f6;
 
   --font-sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -188,6 +200,12 @@ code {
   font-size: var(--text-sm);
 }
 
+.submit-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .app-actions button {
   min-height: 2.625rem;
   padding: var(--space-2) var(--space-5);
@@ -357,33 +375,33 @@ code {
 }
 
 .node-catalog-card--input {
-  --node-accent: #0f8f79;
-  --node-accent-soft: #e5f7f2;
+  --node-accent: var(--category-input);
+  --node-accent-soft: var(--category-input-soft);
 }
 
 .node-catalog-card--output {
-  --node-accent: #d14d72;
-  --node-accent-soft: #fcebf0;
+  --node-accent: var(--category-output);
+  --node-accent-soft: var(--category-output-soft);
 }
 
 .node-catalog-card--processor {
-  --node-accent: #7257d9;
-  --node-accent-soft: #f0edff;
+  --node-accent: var(--category-processor);
+  --node-accent-soft: var(--category-processor-soft);
 }
 
 .node-catalog-card--integration {
-  --node-accent: #2577c9;
-  --node-accent-soft: #e8f3ff;
+  --node-accent: var(--category-integration);
+  --node-accent-soft: var(--category-integration-soft);
 }
 
 .node-catalog-card--text {
-  --node-accent: #b7791f;
-  --node-accent-soft: #fff6db;
+  --node-accent: var(--category-text);
+  --node-accent-soft: var(--category-text-soft);
 }
 
 .node-catalog-card--utility {
-  --node-accent: #64748b;
-  --node-accent-soft: #eef2f6;
+  --node-accent: var(--category-utility);
+  --node-accent-soft: var(--category-utility-soft);
 }
 
 .pipeline-canvas {
@@ -535,6 +553,10 @@ code {
   }
 
   .app-actions button {
+    width: 100%;
+  }
+
+  .submit-action {
     width: 100%;
   }
 

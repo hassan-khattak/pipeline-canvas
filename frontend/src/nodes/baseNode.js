@@ -71,18 +71,24 @@ export const BaseNode = ({
 
   return (
     <section className={`base-node base-node--${category}`} data-testid={`node-${id}`}>
-      {handles.map((handle) => (
-        <Handle
-          key={handle.id}
-          id={`${id}-${handle.id}`}
-          type={handle.type}
-          position={handle.position}
-          style={handle.style}
-        />
-      ))}
+      {handles.map((handle) => {
+        const handleId = `${id}-${handle.id}`;
+        const direction = handle.type === 'target' ? 'Input' : 'Output';
+        return (
+          <Handle
+            key={handle.id}
+            id={handleId}
+            type={handle.type}
+            position={handle.position}
+            style={handle.style}
+            aria-label={`${direction} handle: ${handle.label ?? handle.id}`}
+            title={handle.label ?? handle.id}
+          />
+        );
+      })}
 
       <header className="base-node__header">
-        <strong className="base-node__title">{title}</strong>
+        <h3 className="base-node__title">{title}</h3>
         {description && <span className="base-node__description">{description}</span>}
       </header>
 

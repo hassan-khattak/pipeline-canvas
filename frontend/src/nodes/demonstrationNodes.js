@@ -11,8 +11,8 @@ const apiConfig = {
     { name: 'endpoint', label: 'Endpoint', defaultValue: 'https://api.example.com' },
   ],
   handles: [
-    { id: 'request', type: 'target', position: Position.Left },
-    { id: 'response', type: 'source', position: Position.Right },
+    { id: 'request', label: 'Request', type: 'target', position: Position.Left },
+    { id: 'response', label: 'Response', type: 'source', position: Position.Right },
   ],
 };
 
@@ -31,10 +31,10 @@ const filterConfig = {
     { name: 'value', label: 'Compare value', defaultValue: '' },
   ],
   handles: [
-    { id: 'data', type: 'target', position: Position.Left, style: { top: '35%' } },
-    { id: 'condition', type: 'target', position: Position.Left, style: { top: '70%' } },
-    { id: 'matched', type: 'source', position: Position.Right, style: { top: '35%' } },
-    { id: 'unmatched', type: 'source', position: Position.Right, style: { top: '70%' } },
+    { id: 'data', label: 'Data', type: 'target', position: Position.Left, style: { top: '35%' } },
+    { id: 'condition', label: 'Condition', type: 'target', position: Position.Left, style: { top: '70%' } },
+    { id: 'matched', label: 'Match', type: 'source', position: Position.Right, style: { top: '35%' } },
+    { id: 'unmatched', label: 'No match', type: 'source', position: Position.Right, style: { top: '70%' } },
   ],
 };
 
@@ -51,9 +51,9 @@ const mergeConfig = {
     ] },
   ],
   handles: [
-    { id: 'first', type: 'target', position: Position.Left, style: { top: `${100 / 3}%` } },
-    { id: 'second', type: 'target', position: Position.Left, style: { top: `${200 / 3}%` } },
-    { id: 'merged', type: 'source', position: Position.Right },
+    { id: 'first', label: 'First', type: 'target', position: Position.Left, style: { top: `${100 / 3}%` } },
+    { id: 'second', label: 'Second', type: 'target', position: Position.Left, style: { top: `${200 / 3}%` } },
+    { id: 'merged', label: 'Merged', type: 'source', position: Position.Right },
   ],
 };
 
@@ -78,8 +78,8 @@ const databaseConfig = {
     { name: 'operation', label: 'Operation', type: 'select', defaultValue: 'Query', options: ['Query', 'Insert', 'Update', 'Delete'] },
   ],
   handles: [
-    { id: 'query', type: 'target', position: Position.Left },
-    { id: 'result', type: 'source', position: Position.Right },
+    { id: 'query', label: 'Query', type: 'target', position: Position.Left },
+    { id: 'result', label: 'Result', type: 'source', position: Position.Right },
   ],
 };
 
