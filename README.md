@@ -8,10 +8,13 @@ See [plan.md](./plan.md) for the architecture decisions, delivery slices, testin
 
 ```text
 .
-├── frontend/   # React application and pipeline editor
-├── backend/    # FastAPI application and pipeline analysis API
-├── plan.md     # Implementation and validation plan
-└── README.md   # Local setup and project overview
+├── frontend/               # React application and pipeline editor
+│   └── .env.example        # Optional frontend API configuration
+├── backend/                # FastAPI application and pipeline analysis API
+│   ├── requirements.txt    # Backend runtime dependencies
+│   └── requirements-dev.txt # Backend runtime and test dependencies
+├── plan.md                 # Implementation and validation plan
+└── README.md               # Local setup and project overview
 ```
 
 ## Prerequisites
@@ -32,6 +35,15 @@ npm start
 ```
 
 The frontend runs at [http://localhost:3000](http://localhost:3000).
+
+The frontend sends pipeline requests to `http://localhost:8000` by default. To use another API origin, copy the example configuration before starting the development server:
+
+```bash
+cd frontend
+cp .env.example .env.local
+```
+
+Then update `REACT_APP_API_BASE_URL` in `.env.local`. Restart the frontend after changing environment values.
 
 To create a production build:
 
@@ -69,6 +81,22 @@ Expected response:
 {"Ping":"Pong"}
 ```
 
+Pipeline analysis is available through `POST /pipelines/parse`. The interactive OpenAPI documentation is available at [http://localhost:8000/docs](http://localhost:8000/docs).
+
+Example request:
+
+```bash
+curl -X POST http://localhost:8000/pipelines/parse \
+  -H 'Content-Type: application/json' \
+  -d '{"nodes":[{"id":"a"},{"id":"b"}],"edges":[{"source":"a","target":"b"}]}'
+```
+
+Expected response:
+
+```json
+{"num_nodes":2,"num_edges":1,"is_dag":true}
+```
+
 ## Tests
 
 Run the frontend unit and component tests once in non-watch mode:
@@ -85,7 +113,33 @@ cd frontend
 CI=true npm test -- --watchAll=false --runInBand --coverage
 ```
 
-Backend tests will be added with the backend integration slice.
+Install backend development dependencies and run the graph/API suite:
+
+```bash
+cd backend
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m pytest
+```
+
+Run backend tests with coverage:
+
+```bash
+python -m pytest --cov=main --cov=pipeline_graph --cov-report=term-missing
+```
+
+Frontend tests mock HTTP requests, and backend tests run the FastAPI application in-process. Automated tests do not require a live frontend or backend server.
+
+## Using the Pipeline Analyzer
+
+1. Start the backend and frontend in separate terminals.
+2. Drag nodes from the node catalog onto the canvas.
+3. Edit fields and connect source Handles to target Handles.
+4. Use `{{ variable }}` expressions in Text nodes to create dynamic inputs.
+5. Select **Submit**.
+6. Review the alert for node count, edge count, and directed acyclic graph status.
+
+An empty pipeline and disconnected acyclic components are DAGs. Self-loops and directed cycles are not DAGs. If the backend is unavailable or rejects the request, the alert reports the failure and Submit becomes available for retry.
 
 ## Adding a Node
 
@@ -115,6 +169,8 @@ For specialized behavior, create a focused component that composes `BaseNode` an
 - Frontend state is managed with Zustand and rendered through React Flow.
 - Editable node fields persist directly into Zustand node data.
 - The interface uses CSS custom properties, responsive layouts, visible focus states, and reduced-motion support without a UI framework.
-- The planned API contract is `POST /pipelines/parse` with a JSON body containing `nodes` and `edges`.
+- The API contract is `POST /pipelines/parse` with a JSON body containing `nodes` and `edges`.
+- Pipeline requests are validated for duplicate node IDs and edges that reference missing nodes.
+- The backend uses a dependency-free topological-sort implementation for DAG analysis.
 - Local environments, dependencies, builds, caches, coverage output, secrets, and archives are excluded through the root `.gitignore`.
 - Do not commit secrets or generated dependency/build directories.

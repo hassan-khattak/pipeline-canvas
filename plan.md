@@ -6,17 +6,17 @@ Build a polished node-based pipeline editor using the supplied React, React Flow
 
 Quality is part of the deliverable rather than a follow-up activity. Each slice is complete only when its behavior has strong unit coverage, integration-sensitive behavior has been verified, relevant automated checks pass, and the completed workflow has been manually exercised.
 
-## Existing System and Constraints
+## Initial System and Constraints
 
 - The frontend is a Create React App project using React 18, React Flow 11, and Zustand.
-- `frontend/src/ui.js` owns the React Flow canvas, drag/drop creation, and the hard-coded node-type registry.
-- `frontend/src/store.js` owns nodes, edges, ID generation, React Flow change handlers, connections, and a node-data update action.
-- `frontend/src/nodes` contains Input, Output, LLM, and Text implementations. They repeat container, title, content, and Handle markup while differing in fields and connection definitions.
-- Input, Output, and Text fields currently live in component-local state. Consequently, edited values are not guaranteed to be represented in Zustand or in a submitted pipeline.
-- Styling is mostly inline, `index.css` contains only Create React App defaults, and `ui.js` contains a likely `100wv` width typo.
-- `frontend/src/submit.js` renders an inert button and does not read pipeline state.
-- `backend/main.py` currently defines a `GET /pipelines/parse` endpoint that expects form data and returns a placeholder response. It has no request schema, graph analysis, or browser CORS configuration.
-- The repository has no existing project-specific automated tests or documented backend dependency/test setup.
+- The supplied `frontend/src/ui.js` owned the React Flow canvas, drag/drop creation, and a hard-coded node-type registry.
+- The supplied `frontend/src/store.js` owned nodes, edges, ID generation, React Flow change handlers, connections, and a node-data update action.
+- The initial `frontend/src/nodes` implementations repeated container, title, content, and Handle markup while differing in fields and connection definitions.
+- Input, Output, and Text fields initially lived in component-local state, so edited values were not guaranteed to be represented in Zustand or submitted data.
+- Styling was initially inline and minimal, and the supplied canvas width contained a `100wv` unit typo.
+- The supplied `frontend/src/submit.js` rendered an inert button and did not read pipeline state.
+- The supplied `backend/main.py` defined a placeholder form-based `GET /pipelines/parse` endpoint without request schemas, graph analysis, or browser CORS configuration.
+- The starter repository had no project-specific automated tests or documented backend test setup.
 
 ## Requirements Summary
 
@@ -259,40 +259,40 @@ A slice is done only when all of the following are true:
 
 ### Functional Coverage
 
-- [ ] All four supplied nodes use the shared abstraction and preserve their intended fields and Handles.
-- [ ] Five additional node types demonstrate concise definitions and meaningful extension points.
-- [ ] All nine node types can be dragged, dropped, selected, moved, connected, and deleted without console errors.
-- [ ] Editable node values persist in Zustand and submission data.
-- [ ] The editor has a cohesive, responsive, and accessible visual design.
-- [ ] Text nodes resize within defined bounds for short, long, and multiline content.
-- [ ] Valid unique template variables create stable left target Handles in first-use order.
-- [ ] Invalid, duplicate, renamed, and removed variables behave as specified.
-- [ ] Submit posts the current pipeline to the configurable backend URL.
-- [ ] Backend responses match the required three-field schema.
-- [ ] Node/edge counts and DAG classification are correct across the complete graph test matrix.
-- [ ] Success and failure alerts are understandable, and submission state always recovers.
+- [x] All four supplied nodes use the shared abstraction and preserve their intended fields and Handles.
+- [x] Five additional node types demonstrate concise definitions and meaningful extension points.
+- [x] All nine node types can be dragged, dropped, selected, moved, connected, and deleted without console errors.
+- [x] Editable node values persist in Zustand and submission data.
+- [x] The editor has a cohesive, responsive, and accessible visual design.
+- [x] Text nodes resize within defined bounds for short, long, and multiline content.
+- [x] Valid unique template variables create stable left target Handles in first-use order.
+- [x] Invalid, duplicate, renamed, and removed variables behave as specified.
+- [x] Submit posts the current pipeline to the configurable backend URL.
+- [x] Backend responses match the required three-field schema.
+- [x] Node/edge counts and DAG classification are correct across the complete graph test matrix.
+- [x] Success and failure alerts are understandable, and submission state always recovers.
 
 ### Automated Quality
 
-- [ ] Frontend unit/component/store tests pass in a non-watch mode.
-- [ ] Backend graph and endpoint tests pass.
-- [ ] Failure paths and boundary cases have direct tests, not only happy-path coverage.
-- [ ] Frontend production build succeeds without relevant warnings.
-- [ ] Selected lint/static/syntax checks pass.
-- [ ] Tests make no real external network calls and are deterministic on a fresh install.
+- [x] Frontend unit/component/store tests pass in a non-watch mode.
+- [x] Backend graph and endpoint tests pass.
+- [x] Failure paths and boundary cases have direct tests, not only happy-path coverage.
+- [x] Frontend production build succeeds without relevant warnings.
+- [x] Selected lint/static/syntax checks pass.
+- [x] Tests make no real external network calls and are deterministic on a fresh install.
 
 ### Manual and Accessibility Review
 
-- [ ] The documented manual matrix has been run against frontend and backend together.
-- [ ] Drag/drop, connections, dynamic Handles, submission, alerts, and backend-down recovery have been manually verified.
-- [ ] Keyboard navigation, focus visibility, labels, contrast, and common viewport widths have been checked.
-- [ ] Browser console and backend logs contain no unexplained errors or warnings during the verified workflow.
+- [x] The documented manual matrix has been run against frontend and backend together.
+- [x] Drag/drop, connections, dynamic Handles, submission, alerts, and backend-down recovery have been manually verified.
+- [x] Keyboard navigation, focus visibility, labels, contrast, and common viewport widths have been checked.
+- [x] Browser console and backend logs contain no unexplained errors or warnings during the verified workflow.
 
 ### Delivery Readiness
 
-- [ ] Documentation contains exact install, run, test, build, environment, and verification commands.
-- [ ] No credentials, machine-specific paths, debug code, or accidental generated files are included.
-- [ ] The final package contains only required source, configuration, tests, and documentation and passes setup/tests/build from a clean installation.
+- [x] Documentation contains exact install, run, test, build, environment, and verification commands.
+- [x] No credentials, machine-specific paths, debug code, or accidental generated files are included.
+- [x] The final package contains only required source, configuration, tests, and documentation and passes setup/tests/build from a clean installation.
 
 ## Final Sanity Review
 
