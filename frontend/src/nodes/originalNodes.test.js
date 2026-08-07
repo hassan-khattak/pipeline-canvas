@@ -77,6 +77,7 @@ describe('original nodes', () => {
     expect(screen.getByLabelText('Text')).toHaveValue('{{input}}');
     expect(screen.getByLabelText('Text').tagName).toBe('TEXTAREA');
     expect(screen.getByLabelText('Text')).toHaveClass('text-node__textarea');
+    expect(screen.getByLabelText('Text')).not.toHaveClass('text-node__textarea--scrollable');
     expect(screen.getByLabelText('Text')).toHaveStyle({ height: `${TEXTAREA_MIN_HEIGHT}px` });
     expect(screen.getByTestId('node-text-1')).toHaveClass('text-node');
     expect(screen.getByTestId('node-text-1')).toHaveStyle({ width: `${TEXT_NODE_MIN_WIDTH}px` });
@@ -98,6 +99,7 @@ describe('original nodes', () => {
     renderStoredNode('text-3', TextNode, { text: 'x'.repeat(2000) });
     expect(screen.getByTestId('node-text-3')).toHaveStyle({ width: `${TEXT_NODE_MAX_WIDTH}px` });
     expect(screen.getByLabelText('Text')).toHaveStyle({ height: `${TEXTAREA_MAX_HEIGHT}px` });
+    expect(screen.getByLabelText('Text')).toHaveClass('text-node__textarea--scrollable');
   });
 
   it('uses saved data and tolerates omitted data for every original node', () => {

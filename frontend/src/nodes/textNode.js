@@ -15,7 +15,7 @@ const DEFAULT_TEXT = '{{input}}';
 export const TextNode = ({ id, data }) => {
   const updateNodeInternals = useUpdateNodeInternals();
   const text = data?.text ?? DEFAULT_TEXT;
-  const { width, textareaHeight } = calculateTextDimensions(text);
+  const { width, textareaHeight, isHeightClamped } = calculateTextDimensions(text);
   const variables = extractTextVariables(text);
   const handlePositions = calculateHandlePositions(variables.length);
   const variableLayoutKey = variables.join('|');
@@ -47,10 +47,10 @@ export const TextNode = ({ id, data }) => {
         type: 'textarea',
         defaultValue: DEFAULT_TEXT,
         rows: 1,
-        controlClassName: 'text-node__textarea',
+        controlClassName: `text-node__textarea${isHeightClamped ? ' text-node__textarea--scrollable' : ''}`,
         controlStyle: { height: textareaHeight },
       }]}
       handles={handles}
     />
   );
-}
+};

@@ -44,7 +44,7 @@ describe('Text node utilities', () => {
     });
 
     it('coerces non-string input without retaining state or mutating its source', () => {
-      const source = new String('{{boxed}}'); // eslint-disable-line no-new-wrappers
+      const source = Object.freeze({ toString: () => '{{boxed}}' });
 
       expect(extractTextVariables(source)).toEqual(['boxed']);
       expect(extractTextVariables('{{next}}')).toEqual(['next']);

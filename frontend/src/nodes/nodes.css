@@ -136,9 +136,13 @@ textarea.base-node__control {
 }
 
 .text-node__textarea {
-  overflow-y: auto;
+  overflow-y: hidden;
   resize: none;
   white-space: pre-wrap;
+}
+
+.text-node__textarea--scrollable {
+  overflow-y: auto;
 }
 
 .base-node__control:hover {
