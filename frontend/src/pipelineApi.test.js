@@ -112,23 +112,23 @@ describe('pipeline submission transport', () => {
   });
 
   it('uses the global fetch implementation and default options when not injected', async () => {
-    const hadGlobalFetch = Object.prototype.hasOwnProperty.call(globalThis, 'fetch');
-    const originalFetch = globalThis.fetch;
-    globalThis.fetch = jest.fn().mockResolvedValue(response({
+    const hadWindowFetch = Object.prototype.hasOwnProperty.call(window, 'fetch');
+    const originalFetch = window.fetch;
+    window.fetch = jest.fn().mockResolvedValue(response({
       body: JSON.stringify(validResult),
     }));
 
     try {
       await expect(submitPipeline([], [])).resolves.toEqual(validResult);
-      expect(globalThis.fetch).toHaveBeenCalledWith(
+      expect(window.fetch).toHaveBeenCalledWith(
         'http://localhost:8000/pipelines/parse',
         expect.objectContaining({ method: 'POST' })
       );
     } finally {
-      if (hadGlobalFetch) {
-        globalThis.fetch = originalFetch;
+      if (hadWindowFetch) {
+        window.fetch = originalFetch;
       } else {
-        delete globalThis.fetch;
+        delete window.fetch;
       }
     }
   });

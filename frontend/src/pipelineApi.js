@@ -94,7 +94,7 @@ const responseErrorMessage = (response, body) => {
 export const submitPipeline = async (
   nodes,
   edges,
-  { fetchImpl = globalThis.fetch, baseUrl } = {}
+  { fetchImpl = window.fetch, baseUrl } = {}
 ) => {
   if (typeof fetchImpl !== 'function') {
     throw new PipelineApiError('Pipeline service is unavailable in this environment.');
