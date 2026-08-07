@@ -20,7 +20,7 @@
 
 .base-node::before {
   position: absolute;
-  inset: -1px -1px auto;
+  inset: 0 2px auto;
   height: 4px;
   border-radius: var(--radius-md) var(--radius-md) 0 0;
   background: var(--node-accent);
@@ -59,7 +59,7 @@
 
 .base-node__header {
   display: flex;
-  min-width: 100px;
+  min-width: 0;
   padding: var(--space-4) var(--space-4) var(--space-3);
   border-bottom: 1px solid var(--color-border);
   border-radius: var(--radius-md) var(--radius-md) 0 0;
@@ -135,16 +135,6 @@ textarea.base-node__control {
   resize: vertical;
 }
 
-.text-node__textarea {
-  overflow-y: hidden;
-  resize: none;
-  white-space: pre-wrap;
-}
-
-.text-node__textarea--scrollable {
-  overflow-y: auto;
-}
-
 .base-node__control:hover {
   border-color: color-mix(in srgb, var(--node-accent) 45%, var(--color-border-strong));
 }
@@ -193,6 +183,31 @@ textarea.base-node__control {
   transform: scale(1.2);
 }
 
+.base-node__handle-label {
+  position: absolute;
+  z-index: 2;
+  max-width: 5rem;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 0.5625rem;
+  font-weight: 650;
+  line-height: 1;
+  pointer-events: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.base-node__handle-label--left {
+  left: var(--space-3);
+  text-align: left;
+}
+
+.base-node__handle-label--right {
+  right: var(--space-3);
+  text-align: right;
+}
+
 .react-flow__node:hover .base-node {
   border-color: color-mix(in srgb, var(--node-accent) 42%, var(--color-border));
   box-shadow: 0 9px 22px rgb(43 46 74 / 13%);
@@ -206,10 +221,4 @@ textarea.base-node__control {
 .react-flow__node.dragging .base-node {
   box-shadow: 0 16px 32px rgb(43 46 74 / 18%);
   transform: rotate(0.2deg) scale(1.01);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .react-flow__node.dragging .base-node {
-    transform: none;
-  }
 }
