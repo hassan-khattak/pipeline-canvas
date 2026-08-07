@@ -20,7 +20,8 @@ const NodeField = ({ nodeId, field, data, onChange }) => {
     name: field.name,
     value,
     onChange: (event) => onChange(field.name, normalizeValue(field, event.target.value)),
-    className: 'base-node__control nodrag',
+    className: `base-node__control nodrag${field.controlClassName ? ` ${field.controlClassName}` : ''}`,
+    style: field.controlStyle,
     'aria-label': field.label,
   };
 
@@ -65,12 +66,18 @@ export const BaseNode = ({
   handles = [],
   children,
   category = 'default',
+  className = '',
+  style,
 }) => {
   const updateNodeField = useStore((state) => state.updateNodeField);
   const updateField = (fieldName, value) => updateNodeField(id, fieldName, value);
 
   return (
-    <section className={`base-node base-node--${category}`} data-testid={`node-${id}`}>
+    <section
+      className={`base-node base-node--${category}${className ? ` ${className}` : ''}`}
+      data-testid={`node-${id}`}
+      style={style}
+    >
       {handles.map((handle) => {
         const handleId = `${id}-${handle.id}`;
         const direction = handle.type === 'target' ? 'Input' : 'Output';

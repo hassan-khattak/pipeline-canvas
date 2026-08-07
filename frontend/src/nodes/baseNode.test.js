@@ -110,4 +110,27 @@ describe('BaseNode', () => {
 
     expect(screen.getByLabelText('Name')).toHaveValue('Saved value');
   });
+
+  it('supports calculated shell and field presentation without changing shared markup', () => {
+    render(
+      <BaseNode
+        id="example-1"
+        title="Example"
+        className="special-node"
+        style={{ width: 360 }}
+        fields={[{
+          name: 'notes',
+          label: 'Notes',
+          type: 'textarea',
+          controlClassName: 'special-control',
+          controlStyle: { height: 120 },
+        }]}
+      />
+    );
+
+    expect(screen.getByTestId('node-example-1')).toHaveClass('base-node', 'special-node');
+    expect(screen.getByTestId('node-example-1')).toHaveStyle({ width: '360px' });
+    expect(screen.getByLabelText('Notes')).toHaveClass('base-node__control', 'special-control');
+    expect(screen.getByLabelText('Notes')).toHaveStyle({ height: '120px' });
+  });
 });
