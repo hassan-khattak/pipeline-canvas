@@ -1,14 +1,37 @@
 // textNode.js
 
-import { Position } from 'reactflow';
+import { useEffect } from 'react';
+import { Position, useUpdateNodeInternals } from 'reactflow';
 import { BaseNode } from './baseNode';
-import { calculateTextDimensions } from './textNodeUtils';
+import {
+  calculateHandlePositions,
+  calculateTextDimensions,
+  createVariableHandleSuffix,
+  extractTextVariables,
+} from './textNodeUtils';
 
 const DEFAULT_TEXT = '{{input}}';
 
 export const TextNode = ({ id, data }) => {
+  const updateNodeInternals = useUpdateNodeInternals();
   const text = data?.text ?? DEFAULT_TEXT;
   const { width, textareaHeight } = calculateTextDimensions(text);
+  const variables = extractTextVariables(text);
+  const handlePositions = calculateHandlePositions(variables.length);
+  const variableLayoutKey = variables.join('|');
+  const handles = variables.map((variable, index) => ({
+    id: createVariableHandleSuffix(variable),
+    label: variable,
+    type: 'target',
+    position: Position.Left,
+    style: { top: `${handlePositions[index]}%` },
+  }));
+
+  handles.push({ id: 'output', label: 'Text', type: 'source', position: Position.Right });
+
+  useEffect(() => {
+    updateNodeInternals(id);
+  }, [id, width, textareaHeight, variableLayoutKey, updateNodeInternals]);
 
   return (
     <BaseNode
@@ -27,7 +50,7 @@ export const TextNode = ({ id, data }) => {
         controlClassName: 'text-node__textarea',
         controlStyle: { height: textareaHeight },
       }]}
-      handles={[{ id: 'output', label: 'Text', type: 'source', position: Position.Right }]}
+      handles={handles}
     />
   );
 }

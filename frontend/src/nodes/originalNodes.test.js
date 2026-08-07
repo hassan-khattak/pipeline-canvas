@@ -25,6 +25,7 @@ jest.mock('reactflow', () => {
     applyEdgeChanges: jest.fn(),
     applyNodeChanges: jest.fn(),
     MarkerType: { Arrow: 'arrow' },
+    useUpdateNodeInternals: () => jest.fn(),
   };
 });
 
