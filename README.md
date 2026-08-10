@@ -1,6 +1,8 @@
-# VectorShift Frontend Technical Assessment
+# Pipeline Canvas
 
-A node-based pipeline editor built with React, React Flow, Zustand, FastAPI, and Python. The assessment covers reusable node architecture, interface styling, dynamic Text-node behavior, and backend pipeline analysis.
+A node-based pipeline editor built with React, React Flow, Zustand, FastAPI, and Python. Pipeline Canvas combines reusable node architecture, responsive interface design, dynamic Text-node behavior, and backend graph analysis.
+
+Originally developed for the VectorShift frontend technical assessment.
 
 See [plan.md](./plan.md) for the architecture decisions, delivery slices, testing strategy, and definition of done.
 

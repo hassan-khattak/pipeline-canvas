@@ -6,10 +6,10 @@ function App() {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <div className="app-brand-mark" aria-hidden="true">VS</div>
+        <div className="app-brand-mark" aria-hidden="true">PC</div>
         <div className="app-header__content">
           <p className="app-eyebrow">Visual workflow builder</p>
-          <h1 className="app-title">Pipeline Studio</h1>
+          <h1 className="app-title">Pipeline Canvas</h1>
           <p className="app-subtitle">
             Compose, connect, and validate intelligent workflows on one canvas.
           </p>

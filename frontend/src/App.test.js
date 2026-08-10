@@ -18,7 +18,7 @@ describe('App shell', () => {
     render(<App />);
 
     expect(screen.getByRole('banner')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1, name: 'Pipeline Studio' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Pipeline Canvas' })).toBeInTheDocument();
     expect(screen.getByText('Visual workflow builder')).toBeInTheDocument();
     expect(screen.getByText(/Compose, connect, and validate/)).toBeInTheDocument();
   });
